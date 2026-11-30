@@ -1,0 +1,12 @@
+# données régénérables (consigne du cours : pas de données dans le git)
+data/
+# sorties d'entraînement et poids
+runs/
+*.pt
+*.pth
+# wandb crée ce dossier en local
+wandb/
+# Python
+__pycache__/
+.venv/
+.ipynb_checkpoints/
