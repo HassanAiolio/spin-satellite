@@ -29,7 +29,10 @@
 \def\confYear{2026}
 
 \title{SPIN : prédire la rotation libre d'un satellite avec des réseaux de neurones}
-\author{El Hassan El Bahloul\\CentraleSupélec}
+\author{El Hassan El Bahloul\\CentraleSupélec\\[2pt]
+\href{https://github.com/HassanAiolio/spin-satellite}{Code} \quad
+\href{https://youtu.be/A975HkF2dOA}{Vidéo} \quad
+\href{https://spin-satellite.vercel.app}{Site interactif}}
 
 \begin{document}
 \maketitle
@@ -49,7 +52,7 @@ Je compare trois réseaux qui contiennent de plus en plus de physique. Le premie
 
 Pour un satellite rigide et bien connu, les équations existent et un solveur classique suffit. Ce cas me sert de banc d'essai. Je connais la vraie trajectoire, je choisis le bruit, et je peux vérifier si un réseau conserve l'énergie. Mais un vrai satellite s'écarte parfois du modèle. En 1958, Explorer~1 a changé d'axe de rotation parce que ses parties souples dissipaient de l'énergie~\cite{wiki_explorer}. Dans un cas pareil, apprendre le mouvement à partir de données peut servir.
 
-Chaque modèle a droit au même nombre d'essais d'hyperparamètres, et le test ne sert jamais à choisir un réglage. Je regarde ensuite ce qui met les modèles en difficulté : du bruit, peu de données, un autre satellite. Je termine par deux cas plus proches de la réalité, un satellite souple et un débris mal connu. Une courte vidéo présente le problème, les trois réseaux et le résultat principal : \url{https://youtu.be/A975HkF2dOA}.
+Chaque modèle a droit au même nombre d'essais d'hyperparamètres, et le test ne sert jamais à choisir un réglage. Je regarde ensuite ce qui met les modèles en difficulté : du bruit, peu de données, un autre satellite. Je termine par deux cas plus proches de la réalité, un satellite souple et un débris mal connu. Une courte vidéo présente le problème, les trois réseaux et le résultat principal : \url{https://youtu.be/A975HkF2dOA}. Sur le site \url{https://spin-satellite.vercel.app}, on lance un satellite à la main et on voit les prédictions des réseaux se décaler.
 
 \begin{figure}[t]
   \centering
