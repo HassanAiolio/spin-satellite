@@ -1,0 +1,36 @@
+python -m src.train --config configs/hnn.yaml --sigma 0.05 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_bruit_hnn_largeur128_seed0
+python -m src.train --config configs/hnn.yaml --sigma 0.05 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_bruit_hnn_largeur128_seed1
+python -m src.train --config configs/hnn.yaml --sigma 0.05 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_bruit_hnn_largeur128_seed2
+python -m src.train --config configs/hnn.yaml --sigma 0.05 --largeur 32 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_bruit_hnn_largeur32_seed0
+python -m src.train --config configs/hnn.yaml --sigma 0.05 --largeur 32 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_bruit_hnn_largeur32_seed1
+python -m src.train --config configs/hnn.yaml --sigma 0.05 --largeur 32 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_bruit_hnn_largeur32_seed2
+python -m src.train --config configs/hnn.yaml --sigma 0.001 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_vraibruit_hnn_seed0
+python -m src.train --config configs/hnn.yaml --sigma 0.001 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_vraibruit_hnn_seed1
+python -m src.train --config configs/hnn.yaml --sigma 0.001 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_vraibruit_hnn_seed2
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.001 --progressif 0 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_vraibruit_K20_seed0
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.001 --progressif 0 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_vraibruit_K20_seed1
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.001 --progressif 0 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_vraibruit_K20_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --sigma 0.001 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_vraibruit_K1_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --sigma 0.001 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_vraibruit_K1_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --sigma 0.001 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_vraibruit_K1_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 1024 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_largeur1024_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 1024 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_largeur1024_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 1024 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_largeur1024_seed2
+python -m src.train --config configs/mlp.yaml --K 5 --largeur 512 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_largeur512_K5_seed0
+python -m src.train --config configs/mlp.yaml --K 5 --largeur 512 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_largeur512_K5_seed1
+python -m src.train --config configs/mlp.yaml --K 5 --largeur 512 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_largeur512_K5_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 512 --n_iter 50000 --seed 0 --groupe etude --sortie runs/etude_largeur512_it50000_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 512 --n_iter 50000 --seed 1 --groupe etude --sortie runs/etude_largeur512_it50000_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 512 --n_iter 50000 --seed 2 --groupe etude --sortie runs/etude_largeur512_it50000_seed2
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --largeur 64 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_bruit_largeur64_seed0
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --largeur 64 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_bruit_largeur64_seed1
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --largeur 64 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_bruit_largeur64_seed2
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --largeur 32 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_bruit_largeur32_seed0
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --largeur 32 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_bruit_largeur32_seed1
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --largeur 32 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_bruit_largeur32_seed2
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --largeur 16 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_bruit_largeur16_seed0
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --largeur 16 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_bruit_largeur16_seed1
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --largeur 16 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_bruit_largeur16_seed2
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --largeur 8 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_bruit_largeur8_seed0
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --largeur 8 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_bruit_largeur8_seed1
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --largeur 8 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_bruit_largeur8_seed2

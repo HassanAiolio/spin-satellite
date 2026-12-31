@@ -1,0 +1,5 @@
+modele,K,config,lr,largeur,profondeur,activation,n_params,temps_valide_val,duree_s,temps_valide_150,meilleur_score,meme_choix_a_10_pourcent
+hnn,20,7,0.00633,64,3,tanh,8641,87.7,1500.5,90.4,91.2,1
+node,20,11,0.00132,128,4,softplus,50435,34.79,1846.0,33.2,33.2,1
+mlp,20,1,0.00359,128,4,tanh,50435,24.98,355.2,30.4,33.0,1
+mlp,1,9,0.00727,256,3,tanh,133379,49.2,69.0,48.6,48.6,1

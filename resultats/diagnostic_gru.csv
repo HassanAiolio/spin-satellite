@@ -1,0 +1,7 @@
+run,sigma,ensemble,temps_valide,avec_vrai_depart,erreur_depart,erreur_mesure,r2_I1,r2_I2
+essai_gru_K5_s0.05_n700_seed0,0.05,train,15.0,17.9,0.013,0.0735,0.884,0.946
+essai_gru_K5_s0.05_n700_seed0,0.05,val,14.6,17.0,0.0127,0.0679,0.88,0.949
+essai_gru_K5_s0.01_n700_seed0,0.01,train,10.7,10.8,0.005,0.0147,0.434,0.811
+essai_gru_K5_s0.01_n700_seed0,0.01,val,10.7,11.3,0.0046,0.0136,0.478,0.831
+essai_gru_K5_s0.001_n700_seed0,0.001,train,9.3,9.4,0.0014,0.0015,0.644,0.204
+essai_gru_K5_s0.001_n700_seed0,0.001,val,7.9,7.7,0.0012,0.0014,0.233,0.031

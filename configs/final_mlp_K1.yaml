@@ -1,0 +1,13 @@
+modele: mlp
+donnees: data/base.npz
+cond_I: false
+largeur: 256
+profondeur: 3
+activation: tanh
+K: 1
+progressif: 1
+lr: 0.00727
+batch: 256
+n_iter: 10000
+sigma: 0.0
+n_train: 700

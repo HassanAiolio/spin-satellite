@@ -1,0 +1,10 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+Modèle & LR & Couches & Activ. & Retenu & Médian & Pire \\
+\midrule
+Réseau hamiltonien & 0,0063 & 3 $\times$ 64 & tanh & 90,4 & 67,4 & 35,2 \\
+Neural ODE & 0,0013 & 4 $\times$ 128 & softplus & 33,2 & 18,2 & 10,9 \\
+MLP, 20 pas & 0,0036 & 4 $\times$ 128 & tanh & 30,4 & 15,2 & 10,7 \\
+MLP, 1 pas & 0,0073 & 3 $\times$ 256 & tanh & 48,6 & 15,5 & 8,6 \\
+\bottomrule
+\end{tabular}

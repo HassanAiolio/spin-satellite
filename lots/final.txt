@@ -1,0 +1,114 @@
+python -m src.train --config configs/final_hnn.yaml --n_iter 10000 --seed 1 --groupe e2 --sortie runs/e2_hnn_seed1
+python -m src.train --config configs/final_hnn.yaml --n_iter 10000 --seed 2 --groupe e2 --sortie runs/e2_hnn_seed2
+python -m src.train --config configs/final_hnn.yaml --n_iter 10000 --seed 3 --groupe e2 --sortie runs/e2_hnn_seed3
+python -m src.train --config configs/final_node.yaml --n_iter 10000 --seed 1 --groupe e2 --sortie runs/e2_node_seed1
+python -m src.train --config configs/final_node.yaml --n_iter 10000 --seed 2 --groupe e2 --sortie runs/e2_node_seed2
+python -m src.train --config configs/final_node.yaml --n_iter 10000 --seed 3 --groupe e2 --sortie runs/e2_node_seed3
+python -m src.train --config configs/final_mlp_K20.yaml --n_iter 10000 --seed 1 --groupe e2 --sortie runs/e2_mlpK20_seed1
+python -m src.train --config configs/final_mlp_K20.yaml --n_iter 10000 --seed 2 --groupe e2 --sortie runs/e2_mlpK20_seed2
+python -m src.train --config configs/final_mlp_K20.yaml --n_iter 10000 --seed 3 --groupe e2 --sortie runs/e2_mlpK20_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --n_iter 10000 --seed 1 --groupe e2 --sortie runs/e2_mlpK1_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --n_iter 10000 --seed 2 --groupe e2 --sortie runs/e2_mlpK1_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --n_iter 10000 --seed 3 --groupe e2 --sortie runs/e2_mlpK1_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --n_iter 215000 --seed 1 --groupe e2 --sortie runs/e2_mlplong_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --n_iter 215000 --seed 2 --groupe e2 --sortie runs/e2_mlplong_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --n_iter 215000 --seed 3 --groupe e2 --sortie runs/e2_mlplong_seed3
+python -m src.train --config configs/final_hnn.yaml --sigma 0.05 --n_iter 10000 --seed 1 --groupe e3 --sortie runs/e3_hnn_s0.05_seed1
+python -m src.train --config configs/final_hnn.yaml --sigma 0.05 --n_iter 10000 --seed 2 --groupe e3 --sortie runs/e3_hnn_s0.05_seed2
+python -m src.train --config configs/final_hnn.yaml --sigma 0.05 --n_iter 10000 --seed 3 --groupe e3 --sortie runs/e3_hnn_s0.05_seed3
+python -m src.train --config configs/final_node.yaml --sigma 0.05 --n_iter 10000 --seed 1 --groupe e3 --sortie runs/e3_node_s0.05_seed1
+python -m src.train --config configs/final_node.yaml --sigma 0.05 --n_iter 10000 --seed 2 --groupe e3 --sortie runs/e3_node_s0.05_seed2
+python -m src.train --config configs/final_node.yaml --sigma 0.05 --n_iter 10000 --seed 3 --groupe e3 --sortie runs/e3_node_s0.05_seed3
+python -m src.train --config configs/final_mlp_K20.yaml --sigma 0.05 --n_iter 10000 --seed 1 --groupe e3 --sortie runs/e3_mlpK20_s0.05_seed1
+python -m src.train --config configs/final_mlp_K20.yaml --sigma 0.05 --n_iter 10000 --seed 2 --groupe e3 --sortie runs/e3_mlpK20_s0.05_seed2
+python -m src.train --config configs/final_mlp_K20.yaml --sigma 0.05 --n_iter 10000 --seed 3 --groupe e3 --sortie runs/e3_mlpK20_s0.05_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --sigma 0.05 --n_iter 10000 --seed 1 --groupe e3 --sortie runs/e3_mlpK1_s0.05_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --sigma 0.05 --n_iter 10000 --seed 2 --groupe e3 --sortie runs/e3_mlpK1_s0.05_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --sigma 0.05 --n_iter 10000 --seed 3 --groupe e3 --sortie runs/e3_mlpK1_s0.05_seed3
+python -m src.train --config configs/final_hnn.yaml --sigma 0.001 --n_iter 10000 --seed 1 --groupe e3 --sortie runs/e3_hnn_s0.001_seed1
+python -m src.train --config configs/final_hnn.yaml --sigma 0.001 --n_iter 10000 --seed 2 --groupe e3 --sortie runs/e3_hnn_s0.001_seed2
+python -m src.train --config configs/final_hnn.yaml --sigma 0.001 --n_iter 10000 --seed 3 --groupe e3 --sortie runs/e3_hnn_s0.001_seed3
+python -m src.train --config configs/final_node.yaml --sigma 0.001 --n_iter 10000 --seed 1 --groupe e3 --sortie runs/e3_node_s0.001_seed1
+python -m src.train --config configs/final_node.yaml --sigma 0.001 --n_iter 10000 --seed 2 --groupe e3 --sortie runs/e3_node_s0.001_seed2
+python -m src.train --config configs/final_node.yaml --sigma 0.001 --n_iter 10000 --seed 3 --groupe e3 --sortie runs/e3_node_s0.001_seed3
+python -m src.train --config configs/final_mlp_K20.yaml --sigma 0.001 --n_iter 10000 --seed 1 --groupe e3 --sortie runs/e3_mlpK20_s0.001_seed1
+python -m src.train --config configs/final_mlp_K20.yaml --sigma 0.001 --n_iter 10000 --seed 2 --groupe e3 --sortie runs/e3_mlpK20_s0.001_seed2
+python -m src.train --config configs/final_mlp_K20.yaml --sigma 0.001 --n_iter 10000 --seed 3 --groupe e3 --sortie runs/e3_mlpK20_s0.001_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --sigma 0.001 --n_iter 10000 --seed 1 --groupe e3 --sortie runs/e3_mlpK1_s0.001_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --sigma 0.001 --n_iter 10000 --seed 2 --groupe e3 --sortie runs/e3_mlpK1_s0.001_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --sigma 0.001 --n_iter 10000 --seed 3 --groupe e3 --sortie runs/e3_mlpK1_s0.001_seed3
+python -m src.train --config configs/final_hnn.yaml --sigma 0.01 --n_iter 10000 --seed 1 --groupe e3 --sortie runs/e3_hnn_s0.01_seed1
+python -m src.train --config configs/final_hnn.yaml --sigma 0.01 --n_iter 10000 --seed 2 --groupe e3 --sortie runs/e3_hnn_s0.01_seed2
+python -m src.train --config configs/final_hnn.yaml --sigma 0.01 --n_iter 10000 --seed 3 --groupe e3 --sortie runs/e3_hnn_s0.01_seed3
+python -m src.train --config configs/final_node.yaml --sigma 0.01 --n_iter 10000 --seed 1 --groupe e3 --sortie runs/e3_node_s0.01_seed1
+python -m src.train --config configs/final_node.yaml --sigma 0.01 --n_iter 10000 --seed 2 --groupe e3 --sortie runs/e3_node_s0.01_seed2
+python -m src.train --config configs/final_node.yaml --sigma 0.01 --n_iter 10000 --seed 3 --groupe e3 --sortie runs/e3_node_s0.01_seed3
+python -m src.train --config configs/final_mlp_K20.yaml --sigma 0.01 --n_iter 10000 --seed 1 --groupe e3 --sortie runs/e3_mlpK20_s0.01_seed1
+python -m src.train --config configs/final_mlp_K20.yaml --sigma 0.01 --n_iter 10000 --seed 2 --groupe e3 --sortie runs/e3_mlpK20_s0.01_seed2
+python -m src.train --config configs/final_mlp_K20.yaml --sigma 0.01 --n_iter 10000 --seed 3 --groupe e3 --sortie runs/e3_mlpK20_s0.01_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --sigma 0.01 --n_iter 10000 --seed 1 --groupe e3 --sortie runs/e3_mlpK1_s0.01_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --sigma 0.01 --n_iter 10000 --seed 2 --groupe e3 --sortie runs/e3_mlpK1_s0.01_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --sigma 0.01 --n_iter 10000 --seed 3 --groupe e3 --sortie runs/e3_mlpK1_s0.01_seed3
+python -m src.train --config configs/final_hnn.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 10000 --seed 1 --groupe e4 --sortie runs/e4_hnn_seed1
+python -m src.train --config configs/final_hnn.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 10000 --seed 2 --groupe e4 --sortie runs/e4_hnn_seed2
+python -m src.train --config configs/final_hnn.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 10000 --seed 3 --groupe e4 --sortie runs/e4_hnn_seed3
+python -m src.train --config configs/final_node.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 10000 --seed 1 --groupe e4 --sortie runs/e4_node_seed1
+python -m src.train --config configs/final_node.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 10000 --seed 2 --groupe e4 --sortie runs/e4_node_seed2
+python -m src.train --config configs/final_node.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 10000 --seed 3 --groupe e4 --sortie runs/e4_node_seed3
+python -m src.train --config configs/final_mlp_K20.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 10000 --seed 1 --groupe e4 --sortie runs/e4_mlpK20_seed1
+python -m src.train --config configs/final_mlp_K20.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 10000 --seed 2 --groupe e4 --sortie runs/e4_mlpK20_seed2
+python -m src.train --config configs/final_mlp_K20.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 10000 --seed 3 --groupe e4 --sortie runs/e4_mlpK20_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 10000 --seed 1 --groupe e4 --sortie runs/e4_mlpK1_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 10000 --seed 2 --groupe e4 --sortie runs/e4_mlpK1_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 10000 --seed 3 --groupe e4 --sortie runs/e4_mlpK1_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 215000 --seed 1 --groupe e4 --sortie runs/e4_mlplong_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 215000 --seed 2 --groupe e4 --sortie runs/e4_mlplong_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --donnees data/inerties.npz --cond_I 1 --n_iter 215000 --seed 3 --groupe e4 --sortie runs/e4_mlplong_seed3
+python -m src.train_obs --config configs/gru.yaml --sigma 0.05 --seed 1 --groupe gru --sortie runs/gru_s0.05_seed1
+python -m src.train_obs --config configs/gru.yaml --sigma 0.05 --seed 2 --groupe gru --sortie runs/gru_s0.05_seed2
+python -m src.train_obs --config configs/gru.yaml --sigma 0.05 --seed 3 --groupe gru --sortie runs/gru_s0.05_seed3
+python -m src.train --config configs/final_hnn.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 1 --groupe dissipation --sortie runs/dissipation_hnn_seed1
+python -m src.train --config configs/final_hnn.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 2 --groupe dissipation --sortie runs/dissipation_hnn_seed2
+python -m src.train --config configs/final_hnn.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 3 --groupe dissipation --sortie runs/dissipation_hnn_seed3
+python -m src.train --config configs/final_node.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 1 --groupe dissipation --sortie runs/dissipation_node_seed1
+python -m src.train --config configs/final_node.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 2 --groupe dissipation --sortie runs/dissipation_node_seed2
+python -m src.train --config configs/final_node.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 3 --groupe dissipation --sortie runs/dissipation_node_seed3
+python -m src.train --config configs/final_mlp_K20.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 1 --groupe dissipation --sortie runs/dissipation_mlpK20_seed1
+python -m src.train --config configs/final_mlp_K20.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 2 --groupe dissipation --sortie runs/dissipation_mlpK20_seed2
+python -m src.train --config configs/final_mlp_K20.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 3 --groupe dissipation --sortie runs/dissipation_mlpK20_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 1 --groupe dissipation --sortie runs/dissipation_mlpK1_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 2 --groupe dissipation --sortie runs/dissipation_mlpK1_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 3 --groupe dissipation --sortie runs/dissipation_mlpK1_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --donnees data/dissipation.npz --n_iter 215000 --seed 1 --groupe dissipation --sortie runs/dissipation_mlplong_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --donnees data/dissipation.npz --n_iter 215000 --seed 2 --groupe dissipation --sortie runs/dissipation_mlplong_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --donnees data/dissipation.npz --n_iter 215000 --seed 3 --groupe dissipation --sortie runs/dissipation_mlplong_seed3
+python -m src.train --config configs/final_hnn.yaml --n_train 50 --n_iter 10000 --seed 1 --groupe e5a --sortie runs/e5a_hnn_n50_seed1
+python -m src.train --config configs/final_hnn.yaml --n_train 50 --n_iter 10000 --seed 2 --groupe e5a --sortie runs/e5a_hnn_n50_seed2
+python -m src.train --config configs/final_hnn.yaml --n_train 50 --n_iter 10000 --seed 3 --groupe e5a --sortie runs/e5a_hnn_n50_seed3
+python -m src.train --config configs/final_node.yaml --n_train 50 --n_iter 10000 --seed 1 --groupe e5a --sortie runs/e5a_node_n50_seed1
+python -m src.train --config configs/final_node.yaml --n_train 50 --n_iter 10000 --seed 2 --groupe e5a --sortie runs/e5a_node_n50_seed2
+python -m src.train --config configs/final_node.yaml --n_train 50 --n_iter 10000 --seed 3 --groupe e5a --sortie runs/e5a_node_n50_seed3
+python -m src.train --config configs/final_mlp_K20.yaml --n_train 50 --n_iter 10000 --seed 1 --groupe e5a --sortie runs/e5a_mlpK20_n50_seed1
+python -m src.train --config configs/final_mlp_K20.yaml --n_train 50 --n_iter 10000 --seed 2 --groupe e5a --sortie runs/e5a_mlpK20_n50_seed2
+python -m src.train --config configs/final_mlp_K20.yaml --n_train 50 --n_iter 10000 --seed 3 --groupe e5a --sortie runs/e5a_mlpK20_n50_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --n_train 50 --n_iter 10000 --seed 1 --groupe e5a --sortie runs/e5a_mlpK1_n50_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --n_train 50 --n_iter 10000 --seed 2 --groupe e5a --sortie runs/e5a_mlpK1_n50_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --n_train 50 --n_iter 10000 --seed 3 --groupe e5a --sortie runs/e5a_mlpK1_n50_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --n_train 50 --n_iter 215000 --seed 1 --groupe e5a --sortie runs/e5a_mlplong_n50_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --n_train 50 --n_iter 215000 --seed 2 --groupe e5a --sortie runs/e5a_mlplong_n50_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --n_train 50 --n_iter 215000 --seed 3 --groupe e5a --sortie runs/e5a_mlplong_n50_seed3
+python -m src.train --config configs/final_hnn.yaml --n_train 200 --n_iter 10000 --seed 1 --groupe e5a --sortie runs/e5a_hnn_n200_seed1
+python -m src.train --config configs/final_hnn.yaml --n_train 200 --n_iter 10000 --seed 2 --groupe e5a --sortie runs/e5a_hnn_n200_seed2
+python -m src.train --config configs/final_hnn.yaml --n_train 200 --n_iter 10000 --seed 3 --groupe e5a --sortie runs/e5a_hnn_n200_seed3
+python -m src.train --config configs/final_node.yaml --n_train 200 --n_iter 10000 --seed 1 --groupe e5a --sortie runs/e5a_node_n200_seed1
+python -m src.train --config configs/final_node.yaml --n_train 200 --n_iter 10000 --seed 2 --groupe e5a --sortie runs/e5a_node_n200_seed2
+python -m src.train --config configs/final_node.yaml --n_train 200 --n_iter 10000 --seed 3 --groupe e5a --sortie runs/e5a_node_n200_seed3
+python -m src.train --config configs/final_mlp_K20.yaml --n_train 200 --n_iter 10000 --seed 1 --groupe e5a --sortie runs/e5a_mlpK20_n200_seed1
+python -m src.train --config configs/final_mlp_K20.yaml --n_train 200 --n_iter 10000 --seed 2 --groupe e5a --sortie runs/e5a_mlpK20_n200_seed2
+python -m src.train --config configs/final_mlp_K20.yaml --n_train 200 --n_iter 10000 --seed 3 --groupe e5a --sortie runs/e5a_mlpK20_n200_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --n_train 200 --n_iter 10000 --seed 1 --groupe e5a --sortie runs/e5a_mlpK1_n200_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --n_train 200 --n_iter 10000 --seed 2 --groupe e5a --sortie runs/e5a_mlpK1_n200_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --n_train 200 --n_iter 10000 --seed 3 --groupe e5a --sortie runs/e5a_mlpK1_n200_seed3
+python -m src.train --config configs/final_mlp_K1.yaml --n_train 200 --n_iter 215000 --seed 1 --groupe e5a --sortie runs/e5a_mlplong_n200_seed1
+python -m src.train --config configs/final_mlp_K1.yaml --n_train 200 --n_iter 215000 --seed 2 --groupe e5a --sortie runs/e5a_mlplong_n200_seed2
+python -m src.train --config configs/final_mlp_K1.yaml --n_train 200 --n_iter 215000 --seed 3 --groupe e5a --sortie runs/e5a_mlplong_n200_seed3

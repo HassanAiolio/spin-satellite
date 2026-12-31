@@ -1,0 +1,13 @@
+modele: node
+donnees: data/base.npz
+cond_I: false
+largeur: 128
+profondeur: 4
+activation: softplus
+K: 20
+progressif: 1
+lr: 0.00132
+batch: 256
+n_iter: 10000
+sigma: 0.0
+n_train: 700

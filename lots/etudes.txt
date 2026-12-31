@@ -1,0 +1,66 @@
+python -m src.train --config configs/mlp.yaml --K 40 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_K40_s0.0_seed0
+python -m src.train --config configs/mlp.yaml --K 40 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_K40_s0.0_seed1
+python -m src.train --config configs/mlp.yaml --K 40 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_K40_s0.0_seed2
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_K20_s0.0_seed0
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_K20_s0.0_seed1
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_K20_s0.0_seed2
+python -m src.train --config configs/mlp.yaml --K 10 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_K10_s0.0_seed0
+python -m src.train --config configs/mlp.yaml --K 10 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_K10_s0.0_seed1
+python -m src.train --config configs/mlp.yaml --K 10 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_K10_s0.0_seed2
+python -m src.train --config configs/mlp.yaml --K 5 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_K5_s0.0_seed0
+python -m src.train --config configs/mlp.yaml --K 5 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_K5_s0.0_seed1
+python -m src.train --config configs/mlp.yaml --K 5 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_K5_s0.0_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_K1_s0.0_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_K1_s0.0_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --sigma 0.0 --progressif 0 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_K1_s0.0_seed2
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.0 --progressif 1 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_K20prog_s0.0_seed0
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.0 --progressif 1 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_K20prog_s0.0_seed1
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.0 --progressif 1 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_K20prog_s0.0_seed2
+python -m src.train --config configs/mlp.yaml --K 40 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_K40_s0.05_seed0
+python -m src.train --config configs/mlp.yaml --K 40 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_K40_s0.05_seed1
+python -m src.train --config configs/mlp.yaml --K 40 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_K40_s0.05_seed2
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_K20_s0.05_seed0
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_K20_s0.05_seed1
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_K20_s0.05_seed2
+python -m src.train --config configs/mlp.yaml --K 10 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_K10_s0.05_seed0
+python -m src.train --config configs/mlp.yaml --K 10 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_K10_s0.05_seed1
+python -m src.train --config configs/mlp.yaml --K 10 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_K10_s0.05_seed2
+python -m src.train --config configs/mlp.yaml --K 5 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_K5_s0.05_seed0
+python -m src.train --config configs/mlp.yaml --K 5 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_K5_s0.05_seed1
+python -m src.train --config configs/mlp.yaml --K 5 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_K5_s0.05_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_K1_s0.05_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_K1_s0.05_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --sigma 0.05 --progressif 0 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_K1_s0.05_seed2
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 1 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_K20prog_s0.05_seed0
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 1 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_K20prog_s0.05_seed1
+python -m src.train --config configs/mlp.yaml --K 20 --sigma 0.05 --progressif 1 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_K20prog_s0.05_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 512 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_largeur512_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 512 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_largeur512_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 512 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_largeur512_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 256 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_largeur256_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 256 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_largeur256_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 256 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_largeur256_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 64 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_largeur64_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 64 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_largeur64_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 64 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_largeur64_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 32 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_largeur32_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 32 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_largeur32_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 32 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_largeur32_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 16 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_largeur16_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 16 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_largeur16_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 16 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_largeur16_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 8 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_largeur8_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 8 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_largeur8_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --largeur 8 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_largeur8_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --profondeur 6 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_profondeur6_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --profondeur 6 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_profondeur6_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --profondeur 6 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_profondeur6_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --profondeur 4 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_profondeur4_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --profondeur 4 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_profondeur4_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --profondeur 4 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_profondeur4_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --profondeur 3 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_profondeur3_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --profondeur 3 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_profondeur3_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --profondeur 3 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_profondeur3_seed2
+python -m src.train --config configs/mlp.yaml --K 1 --profondeur 1 --n_iter 5000 --seed 0 --groupe etude --sortie runs/etude_profondeur1_seed0
+python -m src.train --config configs/mlp.yaml --K 1 --profondeur 1 --n_iter 5000 --seed 1 --groupe etude --sortie runs/etude_profondeur1_seed1
+python -m src.train --config configs/mlp.yaml --K 1 --profondeur 1 --n_iter 5000 --seed 2 --groupe etude --sortie runs/etude_profondeur1_seed2

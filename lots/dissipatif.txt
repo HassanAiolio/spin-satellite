@@ -1,0 +1,6 @@
+python -m src.train --config configs/final_hnn_dissipatif.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 1 --groupe dissipation --sortie runs/dissipation_hnndiss_seed1
+python -m src.train --config configs/final_hnn_dissipatif.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 2 --groupe dissipation --sortie runs/dissipation_hnndiss_seed2
+python -m src.train --config configs/final_hnn_dissipatif.yaml --donnees data/dissipation.npz --n_iter 10000 --seed 3 --groupe dissipation --sortie runs/dissipation_hnndiss_seed3
+python -m src.train --config configs/final_hnn_dissipatif.yaml --donnees data/base.npz --n_iter 10000 --seed 1 --groupe controle --sortie runs/controle_hnndiss_seed1
+python -m src.train --config configs/final_hnn_dissipatif.yaml --donnees data/base.npz --n_iter 10000 --seed 2 --groupe controle --sortie runs/controle_hnndiss_seed2
+python -m src.train --config configs/final_hnn_dissipatif.yaml --donnees data/base.npz --n_iter 10000 --seed 3 --groupe controle --sortie runs/controle_hnndiss_seed3

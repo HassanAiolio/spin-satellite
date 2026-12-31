@@ -1,0 +1,326 @@
+% Gabarit : CVPR 2027, https://github.com/cvpr-org/author-kit
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% version finale avec numéros de page, sinon le gabarit anonymise le rapport
+\usepackage[pagenumbers]{cvpr}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+% les couleurs des figures
+\definecolor{spinbleu}{HTML}{0050D8}
+\definecolor{spinorange}{HTML}{FF8C00}
+\definecolor{spinrouge}{HTML}{E0101A}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\graphicspath{{figs/}{../figs/}}
+
+% les sous-titres du gabarit utilisent une police sans accents, je prends la même en T1
+\font\elvbf=ptmb8t scaled 1100
+\font\tenbf=ptmb8t scaled 1000
+
+% le gabarit écrit "Abstract" en dur
+\patchcmd{\abstract}{Abstract}{Résumé}{}{}
+
+\newcommand{\acompleter}[1]{\textbf{\color{red}[À COMPLÉTER : #1]}}
+
+\def\confName{Deep Learning}
+\def\confYear{2026}
+
+\title{SPIN : prédire la rotation libre d'un satellite avec des réseaux de neurones}
+\author{El Hassan El Bahloul\\CentraleSupélec}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Un satellite en panne tourne sur lui-même sans contrôle, et il peut se retourner d'un coup. Je cherche à prédire ce mouvement pendant 100~s avec un réseau de neurones. Le réseau avance par petits pas et relit 2000 fois sa propre sortie. Ma question est simple : vaut-il mieux mettre de la physique dans l'architecture, ou entraîner plus longtemps un réseau simple ? Je compare un MLP résiduel, une Neural ODE et un réseau hamiltonien sur des trajectoires simulées. Je mesure le temps valide, c'est-à-dire l'instant où l'erreur dépasse 10~\%.
+
+Sur le test, le réseau hamiltonien tient 94~s en moyenne avec 8\,641 paramètres. Mon meilleur MLP atteint 68~s avec 30 fois plus de paramètres. La Neural ODE tient 46~s, à peu près comme un MLP entraîné en deux minutes. Le réseau hamiltonien garde son avance avec 50 trajectoires d'entraînement, et aussi sur des satellites jamais vus. Il la perd quand le satellite dissipe de l'énergie : il tombe à 18~s, contre 53~s pour la Neural ODE, car son architecture impose une énergie constante. Avec un terme de freinage appris, il remonte à 98~s. Sans bruit, une régression à 30 coefficients bat tous les réseaux, parce que je lui donne la forme des équations. La physique aide donc beaucoup quand elle est juste.
+\end{abstract}
+
+\section{Introduction}
+Le satellite Envisat est en panne depuis 2012 et tourne sur lui-même sans contrôle. Pour le retirer de son orbite, il faut connaître cette rotation~\cite{sommer2017envisat}. Or une rotation libre peut surprendre. Un objet lancé autour de son axe intermédiaire tourne régulièrement, se retourne d'un coup, puis recommence, alors que rien ne le pousse (figure~\ref{fig:flip}). C'est l'effet Djanibekov~\cite{wiki_raquette}. J'ai choisi ce sujet parce que j'aime le spatial et qu'il pose une vraie question de deep learning. Le projet s'appelle SPIN, pour \emph{Satellite Prediction with Informed Networks} : des réseaux à qui l'on donne un peu de physique.
+
+Prédire cette rotation est un problème de séquence. Le réseau lit les trois vitesses de rotation à un instant et prédit celles de l'instant suivant, 0,05~s plus tard. Pour atteindre 100~s, il relit 2000 fois sa propre sortie, comme un réseau récurrent qui génère une suite. Ses erreurs s'accumulent. Une perte très faible sur un pas peut donc donner une trajectoire fausse. C'est encore plus vrai ici, car un petit écart décale tous les retournements suivants.
+
+Je compare trois réseaux qui contiennent de plus en plus de physique. Le premier est un MLP qui prédit la variation entre deux instants, comme un bloc résiduel. Le deuxième est une Neural ODE~\cite{chen2018neural}. ODE veut dire équation différentielle ordinaire (\emph{ordinary differential equation}). Ce réseau apprend la pente du mouvement, et un solveur avance dans le temps. Le troisième est un réseau hamiltonien~\cite{greydanus2019hamiltonian}. Il apprend une énergie, et le mouvement s'en déduit. Ma question est la suivante : pour prédire loin, vaut-il mieux mettre de la physique dans l'architecture, ou entraîner plus longtemps un réseau simple ?
+
+Pour un satellite rigide et bien connu, les équations existent et un solveur classique suffit. Ce cas me sert de banc d'essai. Je connais la vraie trajectoire, je choisis le bruit, et je peux vérifier si un réseau conserve l'énergie. Mais un vrai satellite s'écarte parfois du modèle. En 1958, Explorer~1 a changé d'axe de rotation parce que ses parties souples dissipaient de l'énergie~\cite{wiki_explorer}. Dans un cas pareil, apprendre le mouvement à partir de données peut servir.
+
+Chaque modèle a droit au même nombre d'essais d'hyperparamètres, et le test ne sert jamais à choisir un réglage. Je regarde ensuite ce qui met les modèles en difficulté : du bruit, peu de données, un autre satellite. Je termine par deux cas plus proches de la réalité, un satellite souple et un débris mal connu. Une courte vidéo présente le problème, les trois réseaux et le résultat principal : \url{https://youtu.be/A975HkF2dOA}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{intro_flip}
+  \caption{Rotation libre d'un corps d'inerties $(1, 2, 3)$. La vitesse $\omega_2$ change de signe à chaque retournement, alors que rien ne pousse le corps.}
+  \label{fig:flip}
+\end{figure}
+
+\section{État de l'art}
+Un réseau résiduel ressemble à une équation différentielle découpée en pas. Chen \etal~\cite{chen2018neural} partent de cette remarque et confient le calcul à un solveur : c'est la Neural ODE. Greydanus \etal~\cite{greydanus2019hamiltonian} partent de la physique. Leur réseau apprend une énergie, s'entraîne plus vite et généralise mieux qu'un réseau ordinaire. Zhong \etal~\cite{zhong2020symoden} réunissent les deux idées et apprennent un système avec moins d'exemples.
+
+Deux travaux portent directement sur la rotation. Eldred \etal~\cite{eldred2023lie} construisent des réseaux qui respectent la structure de Lie-Poisson, et le satellite est un de leurs exemples. Mason \etal~\cite{mason2022images} prédisent la rotation d'un solide à partir d'images, avec une énergie apprise.
+
+Je reprends ces idées sous une forme simple. Mon apport est la comparaison avec un MLP bien réglé, que j'entraîne aussi beaucoup plus longtemps.
+
+\section{Approche}
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      font=\footnotesize, >=stealth,
+      etat/.style={minimum height=5mm, inner sep=2pt},
+      boite/.style={draw, thick, rounded corners=2pt, minimum height=5.5mm, inner sep=3pt},
+      titre/.style={anchor=west, font=\footnotesize\bfseries}]
+    % une ligne par modèle, mêmes couleurs que dans les figures de résultats
+    \foreach \y/\id/\nom/\couleur/\sortie/\pas in {
+        0/m/MLP résiduel/spinrouge/pente/Euler,
+        -1.35/n/Neural ODE/spinorange/pente/RK4,
+        -2.7/h/Réseau hamiltonien/spinbleu/énergie $H_\theta$/RK4} {
+      \node[titre, text=\couleur] at (-0.35, \y + 0.55) {\nom};
+      \node[etat] (a\id) at (0, \y) {$\hat\omega_n$};
+      \node[boite, draw=\couleur] (b\id) at (1.35, \y) {réseau};
+      \node[etat] (c\id) at (3.05, \y) {\sortie};
+      \node[boite, draw=\couleur] (e\id) at (6.2, \y) {\pas};
+      \node[etat] (f\id) at (7.5, \y) {$\hat\omega_{n+1}$};
+      \draw[->] (a\id) -- (b\id);
+      \draw[->] (b\id) -- (c\id);
+      \draw[->] (e\id) -- (f\id);
+    }
+    \node[boite, draw=spinbleu] (d) at (4.75, -2.7) {$L \times \nabla H_\theta$};
+    \draw[->] (cm) -- (em);
+    \draw[->] (cn) -- (en);
+    \draw[->] (ch) -- (d);
+    \draw[->] (d) -- (eh);
+  \end{tikzpicture}
+  \caption{Un pas de temps avec chaque modèle. Du haut vers le bas, l'architecture contient de plus en plus de physique.}
+  \label{fig:modeles}
+\end{figure}
+
+\subsection{Le mouvement à apprendre}
+Je note $\omega \in \mathbb{R}^3$ la vitesse de rotation, mesurée dans le repère du satellite. Sans action extérieure, elle suit les équations d'Euler~\cite{peraire2009euler} :
+\begin{equation}
+  \dot L = L \times \omega, \qquad L = I\omega.
+  \label{eq:euler}
+\end{equation}
+Ici, $I = \mathrm{diag}(I_1, I_2, I_3)$ contient les inerties et $L$ est le moment cinétique. Deux quantités restent constantes : l'énergie $E = \frac{1}{2}\,\omega \cdot L$ et la norme $|L|$. Je m'en sers pour vérifier si une prédiction respecte la physique.
+
+\subsection{MLP résiduel}
+La figure~\ref{fig:modeles} résume les trois modèles. Le premier est un MLP $g_\theta$. Il prédit la pente, donc ce qui change en un pas $\Delta t$ :
+\begin{equation}
+  \hat\omega_{n+1} = \hat\omega_n + \Delta t \; g_\theta(\hat\omega_n).
+  \label{eq:mlp}
+\end{equation}
+C'est un bloc résiduel, et aussi un pas du schéma d'Euler~\cite{chen2018neural}. Quand on le répète avec les mêmes poids, on obtient un réseau récurrent dont la mémoire est l'état lui-même. Un LSTM apporterait peu ici : sans bruit, $\omega_n$ suffit pour connaître la suite.
+
+La perte compare $K$ pas prédits à la vraie trajectoire :
+\begin{equation}
+  \mathcal{L}(\theta) = \frac{1}{3K\,\Delta t^2} \sum_{n=1}^{K} \left\| \hat\omega_n - \omega_n \right\|^2 .
+  \label{eq:perte}
+\end{equation}
+Avec $K = 1$, le réseau part toujours d'un vrai état. Avec $K = 20$, il repart de ses propres prédictions, et le gradient remonte les 20 pas comme dans un réseau récurrent. Je divise par $\Delta t^2$ pour mesurer l'erreur sur la pente. Sinon, la perte serait minuscule.
+
+\subsection{Neural ODE}
+Une équation différentielle ordinaire donne la pente d'un état à chaque instant. Une Neural ODE~\cite{chen2018neural} remplace cette pente par un réseau, $\dot\omega = g_\theta(\omega)$. Le réseau dit dans quelle direction l'état change, et le solveur calcule où il arrive.
+
+Pourquoi un solveur ? L'équation~\eqref{eq:mlp} suppose que la pente reste la même pendant tout le pas, alors qu'elle change en route. Le solveur RK4 demande au réseau la pente en quatre points du pas, puis en fait une moyenne. Il suit donc mieux la courbe. Il n'a aucun poids à apprendre : pendant l'entraînement, le gradient le traverse et corrige seulement les poids de $g_\theta$. En échange, un pas coûte quatre appels au réseau au lieu d'un.
+
+\subsection{Réseau hamiltonien}
+Les deux premiers modèles peuvent créer ou perdre de l'énergie. Un réseau hamiltonien~\cite{greydanus2019hamiltonian} prédit un seul nombre, une énergie $H_\theta$. On dérive cette énergie pour obtenir le mouvement. Pour un solide en rotation, la forme adaptée est celle de Lie-Poisson~\cite{eldred2023lie} :
+\begin{equation}
+  \dot L = L \times \nabla H_\theta(L).
+  \label{eq:hnn}
+\end{equation}
+Le résultat d'un produit vectoriel est perpendiculaire à ses deux facteurs. Cela impose deux lois de conservation. D'abord, $L$ change toujours perpendiculairement à lui-même : il tourne sans s'allonger, comme un point sur une sphère, donc $|L|$ reste constant. Ensuite, $L$ change perpendiculairement à $\nabla H_\theta$, la direction où l'énergie augmente, donc $H_\theta$ reste constante. C'est vrai pour tous les poids, même avant l'entraînement, à l'erreur du solveur près.
+
+L'énergie conservée est celle que le réseau a apprise. Il faut donc qu'elle ressemble à la vraie. Dans le cas parfait, $\nabla H_\theta = \omega$ et on retrouve l'équation~\eqref{eq:euler}.
+
+Je calcule $\nabla H_\theta$ par rétropropagation jusqu'à l'entrée du réseau. L'entraînement dérive donc deux fois. C'est plus cher, et il faut une activation lisse comme tanh. RK4 avance ensuite dans le temps, comme pour la Neural ODE.
+
+Ce modèle a un avantage : il utilise les inerties $I$ pour passer de $\omega$ à $L$. Les deux autres ne les connaissent pas. Dans la section~\ref{sec:satellites}, où je mélange plusieurs satellites, les trois modèles reçoivent $I$ en entrée.
+
+\section{Protocole}
+\subsection{Données}
+Je simule les trajectoires avec l'équation~\eqref{eq:euler} et un solveur RK4. J'ai ainsi une vérité très précise, et je choisis le niveau de bruit. Le code recrée les données à l'identique : \url{https://github.com/HassanAiolio/spin-satellite}. Le jeu contient 1000 trajectoires de 100~s, avec un pas de 0,05~s et $I = (1, 2, 3)$. Chaque trajectoire a son propre départ, tiré au hasard. Dans 70~\% des cas, le satellite part presque autour de son axe intermédiaire : $\omega_2 = 1$ et les deux autres vitesses entre $-0{,}2$ et $0{,}2$~rad/s. C'est le cas difficile, car toutes ces trajectoires se retournent. Les autres partent dans une direction quelconque, à une vitesse de 0,5 à 1,5~rad/s. Le réseau voit ainsi des rotations stables. J'ai fixé cette proportion sans la régler. La vitesse d'environ 1~rad/s fixe seulement l'échelle de temps : tourner deux fois plus vite revient à passer le même film en accéléré.
+
+Je garde 700 trajectoires pour l'entraînement, 150 pour la validation et 150 pour le test. Je découpe par trajectoire entière, pour que le test contienne de nouveaux départs. Les états du test restent quand même proches de ceux de l'entraînement : l'écart médian avec le plus proche est de 0,2~\%. La difficulté vient donc surtout des erreurs qui s'accumulent.
+
+J'ajoute du bruit aux données d'entraînement, avec trois niveaux. Le test reste sans bruit, sauf pour le débris de la section~\ref{sec:ouvertures}. Un écart-type de 0,001~rad/s est proche d'un petit gyroscope~\cite{ultralibrarian2025mpu}. Un écart-type de 0,05~rad/s est proche d'une estimation par caméra~\cite{almeida2018camera}. Le troisième, 0,01~rad/s, est entre les deux.
+
+Un exemple d'entraînement est un petit morceau de trajectoire. Je tire au hasard une trajectoire et un instant. L'état à cet instant est l'entrée, et les $K$ états suivants sont les cibles. La simulation donne donc les réponses, sans annotation. À l'évaluation, le modèle reçoit seulement l'état de départ et prédit les 2000 pas.
+
+Deux autres jeux servent aux dernières expériences. Dans le premier, chaque trajectoire a ses propres inerties. Son test compte trois groupes de 150 satellites : dans la zone d'entraînement, dans un trou laissé au milieu de cette zone, et en dehors. Le second reprend les 1000 départs et le même découpage, avec un satellite souple qui perd environ 5~\% de son énergie en 100~s.
+
+\subsection{Mesures}
+Je juge un modèle sur 100~s de prédiction, car une bonne perte à un pas ne garantit rien sur la durée. Ma mesure principale est le temps valide, une idée de Vlachas \etal~\cite{vlachas2019rnn}. C'est le premier instant où l'erreur relative $\|\hat\omega - \omega\| / \|\omega\|$ dépasse un seuil, que je fixe à 10~\%. Il se lit directement en secondes. J'y ajoute la dérive de $E$ et de $|L|$, et l'erreur sur le nombre de retournements. Il faut lire ces mesures ensemble. Un modèle qui répète l'état de départ conserve parfaitement l'énergie, mais son temps valide est mauvais.
+
+\subsection{Choix des hyperparamètres}
+Chaque modèle essaie les mêmes 17 configurations : learning rate de 0,0003 à 0,01, largeur de 32 à 256, 1 à 4 couches, tanh ou softplus. J'essaie le MLP avec $K = 20$, comme les deux autres, et avec $K = 1$, bien moins cher. Tous ont le même nombre d'essais, mais ceux du MLP coûtent moins. À temps de calcul égal, il aurait pu en faire beaucoup plus.
+
+Un essai dure 5000 itérations. Son score est le temps valide moyen sur la validation. Parmi les configurations à moins de 5~s de la meilleure, je garde la plus rapide à entraîner. J'ai choisi cette marge parce qu'un même MLP va de 21 à 31~s quand seule la seed change.
+
+Le tableau~\ref{tab:recherche} donne le réglage retenu et trois scores : le sien, celui d'un essai moyen (la médiane) et celui du plus mauvais essai. Si l'écart est grand, le modèle est difficile à régler. Avec un réglage moyen, les MLP et la Neural ODE perdent au moins 45~\% de leur score, et le réseau hamiltonien 25~\%. Son plus mauvais essai dépasse même la meilleure Neural ODE. Mais il est aussi le seul à connaître les inerties.
+
+Je réentraîne ensuite les réglages retenus pendant 10\,000 itérations, avec trois nouvelles seeds. Le résultat dépend ainsi moins d'un tirage chanceux. J'utilise Adam~\cite{kingma2014adam}, un learning rate qui décroît en cosinus, des batchs de 256 et une norme de gradient limitée à 1.
+
+\subsection{Repères}
+Pour savoir si l'entraînement peut remplacer la physique, j'entraîne plus longtemps deux MLP avec $K = 1$. Le MLP long garde le réglage retenu et fait 215\,000 itérations. Son temps de calcul est proche de celui du réseau hamiltonien. Le MLP large a 2 couches de 512 neurones, un learning rate de 0,003 et 50\,000 itérations. Son réglage vient d'essais à part, et je l'ai choisi sur la validation.
+
+J'ajoute une régression linéaire à 30 coefficients, dans l'esprit de SINDy~\cite{brunton2016sindy}. Je lui donne les vitesses et leurs produits deux à deux. Elle trouve les poids par moindres carrés, puis RK4 avance dans le temps. C'est comme un réseau à une seule couche dont j'aurais choisi les \emph{features} à la main. Les équations d'Euler sont faites de ces produits. Ce repère contient donc plus de physique que tous mes réseaux. Quand le problème change, je lui donne les produits qui manquent : ceux avec les inerties pour les satellites variés, ceux de trois vitesses pour le satellite souple.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \input{tables/recherche}
+  \caption{Réglage retenu pour chaque modèle, et scores des 17 essais en secondes de temps valide sur la validation. LR : learning rate. Couches : nombre de couches cachées $\times$ neurones par couche.}
+  \label{tab:recherche}
+\end{table}
+
+\section{Résultats et discussion}
+
+\subsection{Comparaison des modèles}
+\begin{table*}[t]
+  \centering
+  \small
+  \input{tables/e2}
+  \caption{Comparaison sur les trajectoires de test, sans bruit. Moyenne et écart-type sur 3 seeds. Les dérives sont des médianes à 100~s. Durée : un entraînement sur un cœur de calcul. Retournements : écart moyen entre le nombre prédit et le vrai.}
+  \label{tab:e2}
+\end{table*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{e2_exemple}
+  \caption{Vitesse $\omega_2$ prédite et vraie, sur la trajectoire de test au milieu du classement.}
+  \label{fig:exemple}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{e2_erreur_energie}
+  \caption{Erreur relative et dérive d'énergie au cours du temps, médianes sur le test. Le trait noir marque le seuil de 10~\%.}
+  \label{fig:erreur}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{e2_apprentissage}
+  \caption{Temps valide sur la validation pendant l'entraînement. Trait : moyenne sur 3 seeds. Bande : minimum et maximum.}
+  \label{fig:apprentissage}
+\end{figure}
+Le réseau hamiltonien est loin devant, avec 94~s en moyenne (tableau~\ref{tab:e2}). Il a pourtant 15 fois moins de paramètres que le MLP à un pas. La figure~\ref{fig:exemple} montre où les autres échouent. La forme des retournements est bonne, mais ils arrivent trop tôt ou trop tard, et le décalage grandit. La figure~\ref{fig:erreur} donne une partie de l'explication : l'énergie du réseau hamiltonien reste stable, alors que celle des deux autres dérive jusqu'au bout.
+
+La Neural ODE et le MLP à un pas font jeu égal, alors que la première coûte 27 fois plus de calcul. C'est le résultat qui m'a le plus surpris. RK4 sert à suivre une pente qui change pendant le pas. Mais ici, le pas est toujours de 0,05~s, et le MLP peut apprendre directement la pente moyenne sur ce pas. Ott \etal~\cite{ott2020resnet} décrivent un effet proche. Avec un pas trop grand, une Neural ODE se comporte elle aussi comme un réseau résiduel lié à son solveur.
+
+Entraîner plus longtemps aide seulement avec un bon réglage. Le MLP long fait moins bien que le MLP court : 24~s contre 44~s. Sa perte finale est plus haute, même sur les trajectoires d'entraînement, ce qui écarte le surapprentissage. Son learning rate vient d'essais de 5000 itérations. Il est sans doute trop fort pour un entraînement 40 fois plus long. Le MLP large, avec un learning rate plus faible, atteint 68~s en 18~minutes de calcul. Il reste 26~s derrière le réseau hamiltonien.
+
+Le bon choix dépend de la précision voulue (figure~\ref{fig:apprentissage}). Le MLP à un pas atteint 40~s sur la validation en deux minutes. Le réseau hamiltonien a besoin d'environ une demi-heure pour le dépasser nettement, puis il continue de progresser.
+
+La régression tient 99,8~s avec 30 coefficients et moins d'une seconde de calcul. Quand on connaît la forme des équations, un réseau est donc inutile. Mais il faut connaître la bonne forme. Sur le satellite souple, avec les mêmes produits deux à deux, elle tombe à 48~s sur la validation. Avec les produits de trois vitesses, elle remonte à 100~s (tableau~\ref{tab:dissipation}).
+
+D'où vient l'avance du réseau hamiltonien ? Pour Gruver \etal~\cite{gruver2022deconstructing}, ces réseaux généralisent mieux grâce à leur façon d'écrire le mouvement. La conservation de l'énergie ne serait pas la cause. Un contrôle va dans leur sens. J'ai entraîné un réseau de même structure, mais libre de perdre de l'énergie (section~\ref{sec:ouvertures}). Sur ce même satellite rigide, il tient encore 92~$\pm$~2~s.
+
+\subsection{Effet de l'horizon d'entraînement}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{e1_horizon}
+  \caption{Erreur du même MLP selon le nombre $K$ de pas prédits pendant l'entraînement.}
+  \label{fig:horizon}
+\end{figure}
+Je pensais qu'un réseau entraîné sur plusieurs pas prédirait mieux sur la durée. Sans bruit, je n'observe pas ce gain (figure~\ref{fig:horizon}). Le même petit MLP (2 couches de 128, 5000 itérations) tient $28 \pm 10$~s avec $K = 1$, $29 \pm 3$~s avec $K = 5$ et $22 \pm 7$~s avec $K = 20$. Ces écarts sont du même ordre que la variation entre seeds. L'entraînement avec $K = 20$ est pourtant sept fois plus long.
+
+\subsection{Bruit et taille du jeu de données}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{e3_bruit}
+  \caption{Temps valide selon le bruit des données d'entraînement. Barres : écart-type sur 3 seeds.}
+  \label{fig:bruit}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{e5a_taille}
+  \caption{Temps valide selon le nombre de trajectoires d'entraînement. Barres : écart-type sur 3 seeds.}
+  \label{fig:taille}
+\end{figure}
+Avec du bruit, prédire plusieurs pas devient utile (figure~\ref{fig:bruit}). À 0,01~rad/s, le MLP à 20 pas tient 20~s et celui à un pas 5~s. Sur un seul pas, le bruit est divisé par $\Delta t = 0{,}05$ et il cache la pente. Sur 20 pas, le mouvement est bien plus grand que le bruit. Mais les deux MLP ont aussi des réglages différents, qui expliquent peut-être une partie de l'écart.
+
+Le réseau hamiltonien résiste jusqu'à 0,01~rad/s. Il tient 67~s, au niveau de la régression (62~s). À 0,05~rad/s, tous les réseaux s'effondrent : 12,5~s pour lui et moins de 5~s pour les autres. La régression tient 32~s. Avec 30 coefficients au lieu de milliers de poids, elle a sans doute moins de liberté pour suivre le bruit. J'ai aussi choisi les réglages sans bruit, ce qui pénalise peut-être les réseaux.
+
+La figure~\ref{fig:taille} montre l'effet du nombre de trajectoires. Avec 50 au lieu de 700, le réseau hamiltonien tient encore 84~s. Le MLP à un pas passe de 44 à 27~s. La conservation est déjà dans l'architecture du premier, donc il lui reste moins de choses à apprendre.
+
+\subsection{Autres satellites}
+\label{sec:satellites}
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \input{tables/e4}
+  \caption{Temps valide (s) sur des satellites jamais vus, selon la zone de leurs inerties.}
+  \label{tab:e4}
+\end{table}
+Ici, chaque satellite a ses propres inerties et tous les modèles les reçoivent. Le réseau hamiltonien garde pourtant son avance : il tient 77~s dans la zone d'entraînement, plus du double des autres (tableau~\ref{tab:e4}). Connaître les inerties ne suffit donc pas à expliquer son résultat. Dans le trou laissé au milieu de la zone, tous gardent leur précision. En dehors, tous chutent. Le réseau hamiltonien tombe à 25~s : il conserve toujours une énergie, mais il l'a mal apprise pour ces satellites. La régression chute aussi, à 40~s.
+
+\subsection{Ouvertures}
+\label{sec:ouvertures}
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \input{tables/dissipation}
+  \caption{Satellite souple, qui perd de l'énergie. La variation de $E$ est mesurée à 100~s. La régression a aussi les produits de trois vitesses.}
+  \label{tab:dissipation}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \IfFileExists{tables/gru.tex}{\input{tables/gru}}{\acompleter{tableau du GRU}}
+  \caption{Satellite inconnu : 20~s de mesures bruitées, puis 80~s à prédire. Temps valide (s). Fiche ajustée : les poids sont figés, on corrige le départ et les 3 nombres de la fiche pour coller aux mesures.}
+  \label{tab:gru}
+\end{table}
+Le premier cas est un satellite souple, qui perd de l'énergie comme Explorer~1. Le classement s'inverse (tableau~\ref{tab:dissipation}). Des trois réseaux de départ, la Neural ODE a le meilleur score moyen, 53~s, et retrouve à peu près la bonne perte d'énergie. Le réseau hamiltonien tombe à 18~s, car son architecture lui interdit de perdre de l'énergie. L'entraîner plus longtemps ne changerait rien. Sur la validation, même les équations exactes du satellite rigide ne tiennent que 17,5~s. Une solution est d'ajouter à ce réseau un terme de dissipation appris~\cite{sosanya2022dissipative}. Mon réseau sort alors deux nombres, l'énergie $H$ et un freinage $d \geq 0$ :
+\begin{equation}
+  \dot L = L \times \nabla H + d \; L \times (L \times \nabla H).
+\end{equation}
+Le second terme garde la norme de $L$ et fait seulement baisser $H$. Avec les réglages du réseau hamiltonien, ce modèle tient 98~s et perd 4,82~\% d'énergie, contre 4,81~\% en réalité. Il faut nuancer ce score : mon simulateur freine le satellite avec un terme de la même forme. Le réseau a donc la bonne structure dès le départ, et il lui reste à apprendre $H$ et $d$.
+
+Le second cas est un débris dont je ne connais pas les inerties. Le modèle observe 20~s de mesures bruitées, puis prédit les 80~s suivantes. Un GRU, un réseau récurrent à portes, lit ces 400 mesures cinq par cinq. Il donne un état de départ corrigé et trois nombres, une sorte de fiche du satellite. Le MLP reçoit cette fiche à la place des inerties.
+
+Pourquoi un GRU ? Ses portes gardent l'information pendant toute la lecture, alors qu'un RNN simple perd vite le gradient. Un LSTM a aussi des portes. Chung \etal~\cite{chung2014gru} trouvent les deux comparables. J'ai donc pris le GRU, plus léger, sans tester le LSTM.
+
+Le tableau~\ref{tab:gru} donne les scores sur le test. Avec un bruit de 0,05~rad/s, le GRU tient 25~s, contre 5~s pour une régression simple, qui estime les coefficients des équations d'Euler sur des mesures bruitées. Il résiste bien au bruit : il perd moins de 4~s quand le bruit est multiplié par 50. Avec des mesures presque propres, la régression repasse devant. Ajuster la fiche fait gagner 1 à 3~s. La meilleure méthode reste l'ajustement des équations : on cherche la trajectoire d'Euler qui colle le mieux aux 20~s de mesures. Elle tient 66~s avec le même bruit. Mais elle connaît la forme exacte des équations, alors que le GRU et le MLP doivent l'apprendre. Sur des inerties hors du domaine d'entraînement, le GRU tombe à 8~s. J'ai fait peu d'essais de réglage pour ce modèle, donc ce score peut encore changer.
+
+\section{Impact environnemental}
+Je cherche le modèle le moins coûteux pour une précision donnée, donc j'ai aussi mesuré le coût des calculs. Les entraînements ont tourné sur le DCE, le centre de calcul de CentraleSupélec pour l'enseignement~\cite{fix2022dce}, un nœud à la fois et sans GPU. J'ai mesuré chaque lot avec CodeCarbon~\cite{courty2026codecarbon}. Le tableau~\ref{tab:emissions} sépare les essais, la recherche d'hyperparamètres et le lot final, qui donne la plupart des résultats de ce rapport.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\input{tables/emissions}
+\caption{Coût des calculs sur le DCE, estimé par CodeCarbon. « Entr. » est le nombre d'entraînements.}
+\label{tab:emissions}
+\end{table}
+
+Les 295 entraînements ont consommé 0,434~kWh, soit 18~g de CO$_2$eq. Le lot final compte pour 56~\% de l'énergie.
+
+Le total est faible pour deux raisons. Les réseaux sont petits : de 9\,000 à 266\,000 paramètres dans le tableau~\ref{tab:e2}. Et l'électricité française émet peu, environ 41~g de CO$_2$eq par kWh dans ces mesures. J'ai aussi limité les calculs en choisissant les réglages sur des entraînements courts, avec une seule seed.
+
+Ces chiffres sont une estimation basse. CodeCarbon n'a pas lu de capteur. Il déduit la puissance du processeur de son taux d'utilisation : 33~W au plus chargé, pour un maximum de 170~W. Il manque aussi le refroidissement, la fabrication des machines et les entraînements faits sur mon ordinateur, dont ceux du GRU.
+
+\section{Conclusion et limites}
+Pour prédire loin, mettre de la physique dans l'architecture a mieux marché qu'entraîner plus longtemps. Le réseau hamiltonien tient 94~s sur 100, contre 68~s pour mon meilleur MLP, et il a besoin de moins de données. Mais il suppose que l'énergie est conservée. Sur un satellite souple, c'est faux, et il devient le moins bon des modèles. Avec un freinage appris, il repasse devant. La Neural ODE suppose seulement un mouvement continu, et elle reste un bon choix quand on ne sait pas quelle physique ajouter. Le choix du modèle dépend donc de ce qu'on sait du système.
+
+Mes données sont simulées, et l'état de départ est donné sans bruit à l'évaluation, sauf pour le débris. Je connais les équations dans tous mes cas. Une régression bien construite bat alors les réseaux quand les données sont propres. Dans le tableau~\ref{tab:e2}, seul le réseau hamiltonien connaît les inerties. Le temps valide s'arrête à 100~s, ce qui cache une partie de son avance.
+
+Les réglages ont aussi leurs limites. Je les ai choisis avec une seule seed, sans bruit et sur des entraînements courts. Le MLP retenu a la plus grande largeur de la recherche, donc un MLP encore meilleur existe peut-être. Un réseau hamiltonien entraîné plus longtemps pourrait lui aussi progresser. Enfin, trois seeds donnent une idée grossière de la variation.
+
+\section*{Usage de l'IA}
+J'ai utilisé Claude Code, un assistant d'IA, pendant tout le projet. Il m'a été très utile pour trouver des sources et des idées, les regrouper, en faire la synthèse et les comprendre. Il m'a aussi aidé pour le code : le rendre plus simple et plus lisible, y ajouter des tests, et préparer les scripts Slurm qui lancent les calculs sur le DCE. Les tests vérifient par exemple que l'énergie est conservée et que mon simulateur donne la même trajectoire qu'un solveur de SciPy. Pour le rapport, il m'a aidé à structurer mes idées et a rédigé une première version à partir de mes consignes. Le reste est mon travail. J'ai choisi le sujet et posé le plan de départ. J'ai lancé et suivi les entraînements, des premiers essais jusqu'aux calculs sur le DCE. J'ai cherché des idées pour améliorer chaque modèle et mesuré l'empreinte carbone. J'ai aussi justifié mes choix et présenté le projet en vidéo.
+
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{refs}
+}
+
+\end{document}

@@ -10,3 +10,23 @@ wandb/
 __pycache__/
 .venv/
 .ipynb_checkpoints/
+# archives et logs du cluster
+*.tgz
+logslurms/
+# fichiers de travail de Claude Code
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+# clé API wandb, ne doit jamais être publiée
+.env
+# fichiers créés par LaTeX
+rapport/*.aux
+rapport/*.bbl
+rapport/*.blg
+rapport/*.log
+rapport/*.out
+rapport/*.fls
+rapport/*.fdb_latexmk
+# caches des outils
+.pytest_cache/
+.ruff_cache/

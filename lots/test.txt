@@ -1,0 +1,2 @@
+python -m src.train --config configs/mlp.yaml --n_iter 200 --seed 0 --groupe essai --sortie runs/essai_dce_seed0
+python -m src.train --config configs/mlp.yaml --n_iter 200 --seed 1 --groupe essai --sortie runs/essai_dce_seed1

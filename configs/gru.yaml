@@ -1,0 +1,15 @@
+modele: gru
+donnees: data/inerties.npz
+largeur: 128
+# 400 mesures = 20 s observées
+n_obs: 400
+# la fiche sert à prédire K pas depuis 16 autres instants du même satellite
+departs: 16
+K: 5
+# choisi sur la validation : 22 s contre 15 s avec 0.001
+lr: 0.003
+batch: 128
+# 27 s avec 30000 itérations, contre 22 s avec 10000
+n_iter: 30000
+sigma: 0.05
+n_train: 700
